@@ -6,7 +6,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/qmk/qmk_cli
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,14 +15,22 @@ jobs:
           repository: vial-kb/vial-qmk
           submodules: recursive
           path: vial-qmk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install QMK and ARM Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+          python -m pip install qmk
+          qmk setup -y -H vial-qmk
       - name: Copy Pabile Keyboards
         run: |
           cp -r pabile_repo/qmk_firmware/keyboards/pabile vial-qmk/keyboards/
       - name: Compile Firmware
         run: |
-          git config --global --add safe.directory '*'
           cd vial-qmk
-          make pabile/p6:vial CONVERT_TO=promicro_rp2040
+          make pabile/p6:vial CONVERT_TO=rp2040_ce
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:
