@@ -1,0 +1,27 @@
+name: Build P6 Vial RP2040
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone Vial-QMK
+        run: |
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com
+          cp -r qmk_firmware/keyboards/pabile vial-qmk/keyboards/
+      - name: Setup QMK
+        run: |
+          python3 -m pip install qmk
+          qmk setup -y -H vial-qmk
+      - name: Compile Firmware
+        run: |
+          cd vial-qmk
+          make pabile/p6:vial CONVERT_TO=promicro_rp2040
+      - name: Upload UF2
+        uses: actions/upload-artifact@v4
+        with:
+          name: pabile_p6_infinite
+          path: vial-qmk/.build/*.uf2
