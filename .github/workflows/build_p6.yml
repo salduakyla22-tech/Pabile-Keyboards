@@ -9,16 +9,19 @@ jobs:
     container: ghcr.io/qmk/qmk_cli
     steps:
       - uses: actions/checkout@v4
-      - name: Clone Vial-QMK
+        with:
+          path: pabile_repo
+      - uses: actions/checkout@v4
+        with:
+          repository: vial-kb/vial-qmk
+          submodules: recursive
+          path: vial-qmk
+      - name: Copy Pabile Keyboards
         run: |
-          git config --global --add safe.directory '*'
-          git clone --depth 1 https://github.com
-          cd vial-qmk
-          git submodule update --init --recursive --depth 1
-          cd ..
-          cp -r qmk_firmware/keyboards/pabile vial-qmk/keyboards/
+          cp -r pabile_repo/qmk_firmware/keyboards/pabile vial-qmk/keyboards/
       - name: Compile Firmware
         run: |
+          git config --global --add safe.directory '*'
           cd vial-qmk
           make pabile/p6:vial CONVERT_TO=promicro_rp2040
       - name: Upload UF2
