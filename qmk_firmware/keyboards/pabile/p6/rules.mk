@@ -20,6 +20,6 @@ AUDIO_ENABLE = no           # Audio output
 
 UNICODE_ENABLE = no         # Unicode
 IOS_DEVICE_ENABLE = yes     # connect to IOS Device
-ENCODER_ENABLE = yes
+ENCODER_ENABLE = no
 
 LTO_ENABLE = yes
