@@ -12,7 +12,10 @@ jobs:
       - name: Clone Vial-QMK
         run: |
           git config --global --add safe.directory '*'
-          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com
+          git clone --depth 1 https://github.com
+          cd vial-qmk
+          git submodule update --init --recursive --depth 1
+          cd ..
           cp -r qmk_firmware/keyboards/pabile vial-qmk/keyboards/
       - name: Compile Firmware
         run: |
