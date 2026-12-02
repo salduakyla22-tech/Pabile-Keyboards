@@ -6,16 +6,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
     steps:
       - uses: actions/checkout@v4
       - name: Clone Vial-QMK
         run: |
+          git config --global --add safe.directory '*'
           git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com
           cp -r qmk_firmware/keyboards/pabile vial-qmk/keyboards/
-      - name: Setup QMK
-        run: |
-          python3 -m pip install qmk
-          qmk setup -y -H vial-qmk
       - name: Compile Firmware
         run: |
           cd vial-qmk
